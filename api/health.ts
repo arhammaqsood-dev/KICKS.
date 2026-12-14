@@ -1,8 +1,20 @@
 
-export default function handler(req: any, res: any) {
-  return res.status(200).json({
-    success: true,
-    message: "KICKS API is running",
-    route: "/api/health"
-  });
+import { createBackendApp } from '../backend/app.ts';
+
+let appPromise: ReturnType<typeof createBackendApp> | undefined;
+
+export default async function handler(req: any, res: any) {
+  try {
+    appPromise ??= createBackendApp();
+
+    const app = await appPromise;
+    return app(req, res);
+  } catch (error) {
+    console.error('KICKS API error:', error);
+
+    return res.status(500).json({
+      ok: false,
+      error: 'Backend initialization failed.',
+    });
+  }
 }
