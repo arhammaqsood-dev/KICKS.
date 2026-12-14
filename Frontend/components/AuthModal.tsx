@@ -415,11 +415,7 @@ export function AuthModal({ isOpen, initialTab = 'overview', onClose, onOpenAdmi
                   <p className="text-xs text-neutral-600 mt-1 line-clamp-2">
                     {user.bio ? user.bio : 'Complete your required profile details to refresh your 1-hour JWT.'}
                   </p>
-                  {jwtMinutesLeft !== null && (
-                    <p className="font-mono tabular-nums text-[11px] text-neutral-500 mt-1">
-                      1h JWT active · {jwtMinutesLeft}m remaining
-                    </p>
-                  )}
+                  
                 </div>
               </div>
 
@@ -619,7 +615,7 @@ export function AuthModal({ isOpen, initialTab = 'overview', onClose, onOpenAdmi
                 </div>
 
                 <div className="p-3 rounded-lg bg-neutral-50 border border-neutral-200 text-xs text-neutral-600">
-                  All profile fields below are required. Saving your edits creates a fresh 1-hour JWT session token.
+                  All profile fields below are required. Saving your edits.
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -724,7 +720,7 @@ export function AuthModal({ isOpen, initialTab = 'overview', onClose, onOpenAdmi
                   disabled={savingProfile}
                   className="w-full h-11 rounded-xl bg-neutral-950 text-white hover:bg-neutral-800 disabled:bg-neutral-300 text-sm font-medium transition-colors cursor-pointer"
                 >
-                  {savingProfile ? 'Saving & Issuing 1h JWT...' : 'Save Profile & Refresh 1h JWT'}
+                  {savingProfile ? 'Saving' : 'Save Profile'}
                 </button>
               </form>
             )}
@@ -861,9 +857,7 @@ export function AuthModal({ isOpen, initialTab = 'overview', onClose, onOpenAdmi
                       <p className="text-sm font-semibold text-neutral-950">
                         Verify Email &amp; Reset Password
                       </p>
-                      <p className="text-xs text-neutral-600 leading-relaxed">
-                        Account guided by Member ID <span className="font-mono font-semibold text-neutral-950">#{user.id}</span> and registered email <span className="font-semibold text-neutral-950">{user.email}</span>. Request a one-time email verification token to save a new password.
-                      </p>
+                      
                     </div>
                   </div>
 
@@ -1103,8 +1097,8 @@ export function AuthModal({ isOpen, initialTab = 'overview', onClose, onOpenAdmi
                     {loading
                       ? 'Please wait...'
                       : mode === 'login'
-                        ? 'Sign In (1h JWT)'
-                        : 'Create Member Account (1h JWT)'}
+                        ? 'Sign In'
+                        : 'Create Member Account'}
                   </button>
                 </form>
               </>
