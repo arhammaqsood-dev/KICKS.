@@ -1,0 +1,6 @@
+{
+  "name": "KICKS.",
+  "description": "Full-stack sneaker and streetwear e-commerce storefront with JWT authentication, interactive catalog, cart, wishlist, order tracking, and admin inventory management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
