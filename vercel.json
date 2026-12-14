@@ -3,6 +3,11 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "functions": {
+    "api/**/*.ts": {
+      "includeFiles": "backend/**/*.ts"
+    }
+  },
   "rewrites": [
     {
       "source": "/(.*)",
