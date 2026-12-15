@@ -514,25 +514,31 @@ export const CATALOG_PRODUCTS = [
   },
 ];
 
-async function seedCatalogIfEmpty(): Promise<void> {
-  const existingCount = await Product.countDocuments();
-  if (existingCount === 0) {
-    await Product.insertMany(CATALOG_PRODUCTS);
-  } else {
-    for (const item of CATALOG_PRODUCTS) {
-      await Product.updateOne(
-        { slug: item.slug },
-        {
-          $setOnInsert: item,
-        },
-        { upsert: true },
-      );
-    }
-  }
 
-  const topProduct = await Product.findOne().sort({ id: -1 }).select('id').lean();
-  await ensureMinSequence('products', Math.max(CATALOG_PRODUCTS.length, topProduct?.id ?? 0));
+
+async function seedCatalogIfEmpty(): Promise<void> {
+  const operations = CATALOG_PRODUCTS.map((item) => ({
+    updateOne: {
+      filter: { slug: item.slug },
+      update: { $setOnInsert: item },
+      upsert: true,
+    },
+  }));
+
+  await Product.bulkWrite(operations, { ordered: false });
+
+  const topProduct = await Product.findOne()
+    .sort({ id: -1 })
+    .select('id')
+    .lean();
+
+  await ensureMinSequence(
+    'products',
+    Math.max(CATALOG_PRODUCTS.length, topProduct?.id ?? 0)
+  );
 }
+
+
 
 export async function connectDatabase(): Promise<void> {
   if (isDatabaseConnected()) return;
