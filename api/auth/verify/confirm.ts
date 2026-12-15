@@ -1,6 +1,6 @@
 
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { createBackendApp } from '../../backend/app.ts';
+import { createBackendApp } from '../../../backend/app.ts';
 
 let appPromise: ReturnType<typeof createBackendApp> | undefined;
 
