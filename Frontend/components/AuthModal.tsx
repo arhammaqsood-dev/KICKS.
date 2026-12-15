@@ -249,7 +249,7 @@ export function AuthModal({ isOpen, initialTab = 'overview', onClose, onOpenAdmi
         postalCode: editPostalCode,
         preferredSize: editSize,
       });
-      showToast('Profile saved. Fresh 1-hour JWT session issued.');
+      showToast('Profile saved.');
       setActiveTab('overview');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not update profile.');

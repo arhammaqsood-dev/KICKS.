@@ -35,7 +35,6 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     }, 3200);
   }, []);
 
-  // Sync guest cart & load user wishlist whenever JWT session changes
   useEffect(() => {
     if (!token || !user || user.id === 0) {
       if (!token) {
